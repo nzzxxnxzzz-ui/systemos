@@ -141,7 +141,7 @@ long systemout(char* command) {
     }
 
     if (pid == 0 as long) {
-        char* shell = "/bin/sh";
+        char* shell = "/bin";
 
         [4]char* args;
 
