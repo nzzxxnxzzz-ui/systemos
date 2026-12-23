@@ -1,11 +1,11 @@
-.global syscall
+.global sysc
 .global write
 .global read
 
 .text
 
 // long syscall(long sysno, long a0, long a1, long a2, long a3, long a4, long a5)
-syscall:
+sysc:
     mov x8, x0
     mov x0, x1
     mov x1, x2
