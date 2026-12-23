@@ -1,12 +1,4 @@
-extern long syscall(
-    long,
-    long,
-    long,
-    long,
-    long,
-    long,
-    long
-);
+extern long syscall(long, long, long, long, long, long, long);
 extern long write(int, char*, usize);
 extern long read(int, char*, usize);
 
