@@ -1,4 +1,4 @@
-extern long syscall(long, long, long, long, long, long, long);
+extern long sysc(long, long, long, long, long, long, long);
 extern long write(int, char*, usize);
 extern long read(int, char*, usize);
 
@@ -72,7 +72,7 @@ long clone(
 ) {
     long ret = 0;
 
-    ret = syscall(
+    ret = sysc(
         220,
         flags,
         stack,
@@ -92,7 +92,7 @@ long execve(
 ) {
     long ret = 0;
 
-    ret = syscall(
+    ret = sysc(
         221,
         path,
         argv,
@@ -113,7 +113,7 @@ long wait4(
 ) {
     long ret = 0;
 
-    ret = syscall(
+    ret = sysc(
         260,
         pid,
         status,
@@ -148,7 +148,7 @@ long systemout(char* command) {
         exec_ret = execve(shell, args, null);
 
         long exit_ret = 0;
-        exit_ret = syscall(93, 127, 0, 0, 0, 0, 0);
+        exit_ret = sysc(93, 127, 0, 0, 0, 0, 0);
 
         return -1;
     }
