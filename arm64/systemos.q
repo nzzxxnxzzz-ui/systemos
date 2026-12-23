@@ -23,7 +23,7 @@ long readln(char* buffer, usize capacity) {
         char ch;
 
         long result = read(
-            STDIN,
+            0,
             &ch,
             1 as usize
         );
