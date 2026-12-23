@@ -10,13 +10,17 @@ extern long syscall(
 extern long write(int, char*, usize);
 extern long read(int, char*, usize);
 
+#STDIN  = 0;
+#STDOUT = 1;
+#STDERR = 2;
+
 long readln(char* buffer, usize capacity) {
     usize index = 0;
 
     while (index + 1 < capacity) {
         char ch;
 
-        long result = read(STDIN, &ch, 1);
+        long result = read(0, &ch, 1);
 
         if (result <= 0)
             break;
@@ -25,7 +29,7 @@ long readln(char* buffer, usize capacity) {
             break;
 
         buffer[index] = ch;
-        index++;
+        index += 1;
     }
 
     buffer[index] = '\0';
