@@ -37,7 +37,7 @@ long readln(char* buffer, usize capacity) {
     return index;
 }
 
-long scanum() {
+##long scanum() {
     [64]char buffer;
 
     long length = readln(buffer, 64);
@@ -62,7 +62,7 @@ long scanum() {
     }
 
     return result * sign;
-}
+}##
 
 long clone(
     long flags,
