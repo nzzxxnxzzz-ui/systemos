@@ -58,7 +58,7 @@ long scanum() {
             break;
 
         result = result * 10 + (ch - '0');
-        index++;
+        index += 1;
     }
 
     return result * sign;
