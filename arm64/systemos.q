@@ -1,4 +1,4 @@
-
+import(asm) systemos/arm64/systemos
 extern long sysc(long, long, long, long, long, long, long);
 
 extern long write(int, char*, usize);
