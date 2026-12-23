@@ -8,11 +8,6 @@ extern long read(int, char*, usize);
 #STDOUT = 1;
 #STDERR = 2;
 
-
-// =====================================================
-// POINTER CONVERSION
-// =====================================================
-
 long ptr_to_long(void* ptr) {
     return ptr as long;
 }
@@ -20,11 +15,6 @@ long ptr_to_long(void* ptr) {
 void* long_to_ptr(long address) {
     return address as void*;
 }
-
-
-// =====================================================
-// INPUT
-// =====================================================
 
 long readln(char* buffer, usize capacity) {
     usize index = 0;
@@ -54,11 +44,6 @@ long readln(char* buffer, usize capacity) {
 
     return index as long;
 }
-
-
-// =====================================================
-// INTEGER SCANNER
-// =====================================================
 
 ##long scanum() {
     [64]char buffer;
@@ -91,11 +76,6 @@ long readln(char* buffer, usize capacity) {
 }
 ##
 
-
-// =====================================================
-// PROCESS SYSCALLS
-// =====================================================
-
 long clone(
     long flags,
     void* stack,
@@ -114,7 +94,6 @@ long clone(
     );
 }
 
-
 long execve(
     char* path,
     char** argv,
@@ -130,7 +109,6 @@ long execve(
         0 as long
     );
 }
-
 
 long wait4(
     long pid,
@@ -148,11 +126,6 @@ long wait4(
         0 as long
     );
 }
-
-
-// =====================================================
-// SYSTEM COMMAND
-// =====================================================
 
 long systemout(char* command) {
     long pid = clone(
@@ -183,7 +156,6 @@ long systemout(char* command) {
             null
         );
 
-        // execve hanya kembali jika gagal.
         long exit_ret = sysc(
             93 as long,
             127 as long,
