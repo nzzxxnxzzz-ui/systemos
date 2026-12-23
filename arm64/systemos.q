@@ -1,4 +1,4 @@
-Extern long syscall(
+extern long syscall(
     long,
     long,
     long,
