@@ -1,4 +1,4 @@
-extern long syscall(
+Extern long syscall(
     long,
     long,
     long,
@@ -19,14 +19,17 @@ long readln(char* buffer, usize capacity) {
 
     while (index + 1 < capacity) {
         char ch;
+        long result = 0;
 
-        long result = read(0, &ch, 1);
+        result = read(0, &ch, 1);
 
-        if (result <= 0)
+        if (result <= 0) {
             break;
+        }
 
-        if (ch == '\n')
+        if (ch == '\n') {
             break;
+        }
 
         buffer[index] = ch;
         index += 1;
@@ -39,12 +42,12 @@ long readln(char* buffer, usize capacity) {
 
 ##long scanum() {
     [64]char buffer;
-
-    long length = readln(buffer, 64);
-
+    long length = 0;
     long result = 0;
     long sign = 1;
     usize index = 0;
+
+    length = readln(buffer, 64);
 
     if (length > 0 && buffer[0] == '-') {
         sign = 1 - 2;
@@ -54,14 +57,18 @@ long readln(char* buffer, usize capacity) {
     while (index < length) {
         char ch = buffer[index];
 
-        if (ch < '0' || ch > '9')
+        if (ch < '0' || ch > '9') {
             break;
+        }
 
         result = result * 10 + (ch - '0');
         index += 1;
     }
 
-    return result * sign;
+    long total = 0;
+    total = result * sign;
+
+    return total;
 }##
 
 long clone(
@@ -71,7 +78,9 @@ long clone(
     long* child_tid,
     long tls
 ) {
-    return syscall(
+    long ret = 0;
+
+    ret = syscall(
         220,
         flags,
         stack,
@@ -80,6 +89,8 @@ long clone(
         child_tid,
         0
     );
+
+    return ret;
 }
 
 long execve(
@@ -87,7 +98,9 @@ long execve(
     char** argv,
     char** envp
 ) {
-    return syscall(
+    long ret = 0;
+
+    ret = syscall(
         221,
         path,
         argv,
@@ -96,6 +109,8 @@ long execve(
         0,
         0
     );
+
+    return ret;
 }
 
 long wait4(
@@ -104,7 +119,9 @@ long wait4(
     int options,
     void* usage
 ) {
-    return syscall(
+    long ret = 0;
+
+    ret = syscall(
         260,
         pid,
         status,
@@ -113,17 +130,21 @@ long wait4(
         0,
         0
     );
+
+    return ret;
 }
 
 long systemout(char* command) {
-    long pid = clone(17, null, null, null, 0);
+    long pid = 0;
 
-    if (pid < 0)
+    pid = clone(17, null, null, null, 0);
+
+    if (pid < 0) {
         return pid;
+    }
 
     if (pid == 0) {
         char* shell = "/bin/sh";
-
         [4]char* args;
 
         args[0] = shell;
@@ -131,14 +152,19 @@ long systemout(char* command) {
         args[2] = command;
         args[3] = null;
 
-        execve(shell, args, null);
+        long exec_ret = 0;
+        exec_ret = execve(shell, args, null);
 
-        syscall(93, 127, 0, 0, 0, 0, 0);
+        long exit_ret = 0;
+        exit_ret = syscall(93, 127, 0, 0, 0, 0, 0);
+
         return -1;
     }
 
     int status = 0;
-    wait4(pid, &status, 0, null);
+    long wait_ret = 0;
+
+    wait_ret = wait4(pid, &status, 0, null);
 
     return status;
 }
