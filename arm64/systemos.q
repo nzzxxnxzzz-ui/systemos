@@ -47,7 +47,7 @@ long scanum() {
     usize index = 0;
 
     if (length > 0 && buffer[0] == '-') {
-        sign = -1;
+        sign = 1 - 2;
         index = 1;
     }
 
