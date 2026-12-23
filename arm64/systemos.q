@@ -8,8 +8,8 @@ extern long read(int, char*, usize);
 #STDOUT = 1;
 #STDERR = 2;
 
-long ptr_to_long(void* ptr) {
-    return ptr as long;
+long ptr_to_long(void* pointer) {
+    return pointer as long;
 }
 
 void* long_to_ptr(long address) {
