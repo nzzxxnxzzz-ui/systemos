@@ -141,7 +141,7 @@ long systemout(char* command) {
     }
 
     if (pid == 0 as long) {
-        char* shell = "/bin";
+        char* shell = "/data/data/com.termux/files/usr/bin/sh";
 
         [4]char* args;
 
